@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="bgclown.jpg" />
+    <link rel="stylesheet" href="favorites-styles.css" />
+    <title>My Movies - Favorites & Watchlist</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">MovieApp</div>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="find.html">Search</a>
+            <a href="favorites.html">💖 My Movies</a>
+            <a href="compare.html">Compare</a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle mobile menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>🎬 My Movies</h1>
+            <p>Manage your favorite movies and watchlist</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="favorites-count">0</div>
+                <div class="stat-label">Favorites</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('favorites')">❤️ Favorites</button>
+        </div>
+
+        <div class="section active" id="favorites-section">
+            <div id="favorites-grid" class="movies-grid"></div>
+            <div id="favorites-empty" class="empty-state" style="display: none;">
+                <h3>No Favorites Yet</h3>
+                <p>You haven't added any movies to your favorites list yet.</p>
+                <a href="find.html" class="back-to-search">🔍 Search Movies</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="back-to-search">🏠 Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Trailer Modal -->
+    <div class="trailer-modal" id="trailer-modal">
+      <div class="trailer-content">
+        <button class="trailer-close" id="trailer-close">&times;</button>
+        <div id="trailer-container"></div>
+      </div>
+    </div>
+
+    <script>
+      // API Configuration
+      const API_KEY = "QdYQEHT7rzTPJf0dt2kJQ7MgzL9caaxuPEIUeZT0";
+      const BASE_URL = "https://api.watchmode.com/v1";
+    </script>
+    <script src="favorites-script.js"></script>
+</body>
+</html>

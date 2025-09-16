@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="bgclown.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="compare-styles.css" />
+    <title>Movie Comparison - Compare Movies Side by Side</title>
+    <meta name="description" content="Compare your favorite movies side by side. See ratings, cast, genres, and more to help you decide what to watch next.">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎬</span>
+            <span class="logo-text">MovieApp</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="find.html" class="nav-link">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-text">Search</span>
+            </a>
+            <a href="favorites.html" class="nav-link">
+                <span class="nav-icon">💖</span>
+                <span class="nav-text">My Movies</span>
+            </a>
+            <a href="compare.html" class="nav-link active">
+                <span class="nav-icon">⚖️</span>
+                <span class="nav-text">Compare</span>
+            </a>
+        </nav>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle mobile menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span class="title-gradient">🎬 Movie</span> Comparison
+            </h1>
+            <p>Compare your favorite movies side by side and discover which one comes out on top</p>
+        </div>
+
+        <div class="search-section">
+            <div class="search-box">
+                <h3>🎭 First Contender</h3>
+                <div class="search-input-container">
+                    <input type="text" class="search-input" id="search-movie1" 
+                           placeholder="Search for your first movie..." 
+                           autocomplete="off" aria-label="Search first movie">
+                    <button class="search-icon" onclick="handleSearch(document.getElementById('search-movie1').value, 1)" aria-label="Search first movie">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                    <div id="suggestions1" class="movie-suggestions" aria-live="polite"></div>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <h3>🎪 Second Contender</h3>
+                <div class="search-input-container">
+                    <input type="text" class="search-input" id="search-movie2" 
+                           placeholder="Search for your second movie..." 
+                           autocomplete="off" aria-label="Search second movie">
+                    <button class="search-icon" onclick="handleSearch(document.getElementById('search-movie2').value, 2)" aria-label="Search second movie">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                    </button>
+                    <div id="suggestions2" class="movie-suggestions" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-actions">
+            <button class="btn btn-primary" onclick="compareMovies()" aria-label="Compare selected movies">
+                ⚔️ Compare Movies
+            </button>
+            <button class="btn btn-secondary" onclick="clearComparison()" aria-label="Clear all selections">
+                🗑️ Clear All
+            </button>
+            <button class="btn btn-secondary" onclick="randomComparison()" aria-label="Get random movie comparison">
+                🎲 Random Comparison
+            </button>
+        </div>
+
+        <div class="comparison-section" id="comparison-section">
+            <div class="movie-comparison-card empty" id="movie1-card">
+                <h3>Select Your First Movie</h3>
+                <p>Use the search box above to find your first movie for comparison</p>
+                <div class="empty-icon">🎬</div>
+            </div>
+            
+            <div class="movie-comparison-card empty" id="movie2-card">
+                <h3>Select Your Second Movie</h3>
+                <p>Use the search box above to find your second movie for comparison</p>
+                <div class="empty-icon">🎥</div>
+            </div>
+        </div>
+
+        <div class="back-navigation">
+            <a href="index.html" class="btn btn-secondary">
+                🏠 Back to Home
+            </a>
+            <a href="find.html" class="btn btn-secondary">
+                🔍 Search Movies
+            </a>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p class="loading-text">Loading movie data...</p>
+        </div>
+    </div>
+
+    <div id="notification" class="notification" role="alert" aria-live="polite"></div>
+
+    <script src="compare-script.js"></script>
+</body>
+</html>

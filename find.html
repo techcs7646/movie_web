@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="bgclown.jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue:wght@400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="find-styles.css" />
+    <title>Movie Search - MovieApp</title>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">MovieApp</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">Home</span>
+        </a>
+        <a href="find.html" class="nav-link active">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-text">Search</span>
+        </a>
+        <a href="favorites.html" class="nav-link">
+          <span class="nav-icon">💖</span>
+          <span class="nav-text">My Movies</span>
+        </a>
+        <a href="compare.html" class="nav-link">
+          <span class="nav-icon">⚖️</span>
+          <span class="nav-text">Compare</span>
+        </a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle mobile menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="title-gradient">Discover</span> Your Next
+            <span class="title-gradient">Favorite Movie</span>
+          </h1>
+          <p class="hero-subtitle">
+            Search through millions of movies, discover hidden gems, and create your perfect watchlist
+          </p>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-input-container">
+            <input
+              type="text"
+              class="search-bar"
+              placeholder="Search for movies, actors, or genres..."
+              id="search-bar"
+              autocomplete="off"
+              aria-label="Search movies"
+            />
+            <button class="search-icon" onclick="performSearch()" aria-label="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+              </svg>
+            </button>
+            <div class="search-suggestions" id="search-suggestions"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions Section -->
+      <section class="quick-actions-section">
+        <div class="container">
+          <h2 class="section-title">Quick Actions</h2>
+          <div class="quick-actions">
+            <button class="quick-btn" onclick="showPopularMovies()" aria-label="View popular movies">
+              <div class="quick-btn-icon">🔥</div>
+              <div class="quick-btn-content">
+                <span class="quick-btn-title">Popular Now</span>
+                <span class="quick-btn-subtitle">Trending movies today</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section">
+        <div class="container">
+          <!-- Loading Spinner -->
+          <div class="loading-spinner" id="loading-spinner">
+            <div class="spinner-container">
+              <div class="spinner"></div>
+              <p class="loading-text">Searching for amazing movies...</p>
+            </div>
+          </div>
+
+          <!-- Single Movie Details -->
+          <div id="movie-container" class="movie-details-container"></div>
+          
+          <!-- Movies Grid for Multiple Results -->
+          <div class="movies-grid" id="movies-grid"></div>
+
+          <!-- Cast Container -->
+          <div class="cast-container" id="cast-container">
+            <div class="cast-list" id="cast-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Go Back Button -->
+    <button class="go-back-btn" id="go-back-btn" aria-label="Go back">⬅️ Go Back</button>
+    
+    <!-- Movie Details Modal -->
+    <div class="modal" id="movie-modal" role="dialog" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+    
+    <!-- Notification Container -->
+    <div id="notification" class="notification" role="alert" aria-live="polite"></div>
+
+    <script src="find-script.js"></script>
+  </body>
+</html>
